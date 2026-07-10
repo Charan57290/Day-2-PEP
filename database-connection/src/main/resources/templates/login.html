@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Login</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .login-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        width: 320px;
+    }
+    h2 {
+        margin-top: 0;
+        color: #333;
+        text-align: center;
+    }
+    label {
+        font-weight: bold;
+        color: #555;
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    button {
+        width: 100%;
+        background-color: #007bff;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+    .error-msg {
+        color: #d9534f;
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center;
+    }
+    .success-msg {
+        color: #28a745;
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center;
+    }
+    .register-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #007bff;
+        text-decoration: none;
+    }
+    .register-link:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+    
+    <form action="/login" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+    <p class="success-msg" th:if="${success}" th:text="${success}"></p>
+    
+    <a class="register-link" href="/register">Don't have an account? Register here</a>
+</div>
+
+</body>
+</html>

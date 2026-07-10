@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Register</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .register-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        width: 350px;
+    }
+    h2 {
+        margin-top: 0;
+        color: #333;
+        text-align: center;
+    }
+    label {
+        font-weight: bold;
+        color: #555;
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    .rules-list {
+        font-size: 11px;
+        color: #777;
+        margin-top: 5px;
+        padding-left: 15px;
+    }
+    .rules-list li {
+        margin-bottom: 2px;
+    }
+    button {
+        width: 100%;
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+    .error-msg {
+        color: #d9534f;
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center;
+    }
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #007bff;
+        text-decoration: none;
+    }
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>Create Account</h2>
+    
+    <form action="/register" method="post">
+        
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required 
+               placeholder="Letters and spaces only">
+        <ul class="rules-list">
+            <li>Letters and spaces only.</li>
+            <li>No numbers or special characters.</li>
+        </ul>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required 
+               placeholder="Enter password">
+        <ul class="rules-list">
+            <li>Length: 4 to 16 characters.</li>
+            <li>Must contain at least 1 capital letter.</li>
+            <li>Must contain at least 1 number.</li>
+            <li>Must contain at least 1 special character.</li>
+        </ul>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+    
+    <a class="back-link" href="/">Back to Login</a>
+</div>
+
+</body>
+</html>
